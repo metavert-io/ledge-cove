@@ -1,0 +1,54 @@
+{
+  "name": "ledge-cove",
+  "title": "Ledge Cove",
+  "description": "A small rocky cove at the turn of the tide: granite ledges, tide pools, a pier and a float with a dinghy on its lines, the sea and the weather simulated live with Daedala in three.js WebGPU.",
+  "thumbnail": {
+    "src": "thumbnail.jpg",
+    "alt": "The cove at golden hour: the pier and its float over green water, granite ledges to the right, gulls overhead and a lighthouse island in the haze."
+  },
+  "cli": "node --import ./tools/register.mjs tools/daedala-cli.mjs",
+  "scenes": [
+    "scenes/*.ts"
+  ],
+  "bakes": [
+    {
+      "name": "bake",
+      "run": "node --import ./tools/register.mjs bake.mjs",
+      "outputs": [
+        "web/public/data/*.bin",
+        "web/public/data/manifest.json"
+      ],
+      "scenes": [
+        "scenes/shore.ts",
+        "scenes/props.ts"
+      ],
+      "doc": "The shore, the sea's bed, the props and the conifers, and the gulls' distance field: the page's packs and manifest."
+    },
+    {
+      "name": "sets",
+      "run": "node --import ./tools/register.mjs bake-sets.mjs",
+      "outputs": [
+        "web/public/cache/**"
+      ],
+      "scenes": [
+        "scenes/pierSets.ts",
+        "scenes/rockSets.ts"
+      ],
+      "doc": "The gale's biggest sets at the pier as a streamed liquid cache for the tour (node bake-sets.mjs [pier | stack | gully]; a few minutes on the GPU)."
+    }
+  ],
+  "outputs": [
+    "web/public/data/**",
+    "web/public/cache/**"
+  ],
+  "params": "daedala.params.json",
+  "page": {
+    "dev": "http://127.0.0.1:5173/",
+    "preview": "http://127.0.0.1:4173/",
+    "run": "npm run dev",
+    "build": "npx vite build web",
+    "dist": "web/dist",
+    "shot": "node tools/shot.mjs <url> <out.png>"
+  },
+  "daedala": ">=0.1.0"
+}

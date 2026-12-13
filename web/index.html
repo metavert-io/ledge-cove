@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ledge Cove</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0f14; font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; }
+    #hud { position: fixed; left: 26px; bottom: 22px; color: #eef2f5; pointer-events: none; text-shadow: 0 1px 14px #000a; }
+    #hud .k { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; opacity: .6; }
+    #hud .t { font-size: 30px; font-weight: 650; margin-top: 4px; }
+    #hud .s { font-size: 14px; opacity: .78; margin-top: 3px; max-width: 520px; }
+    #keys { position: fixed; left: 50%; transform: translateX(-50%); bottom: 18px; color: #eef2f5; font-size: 12px; line-height: 1.75; text-align: center; opacity: .78; pointer-events: none; text-shadow: 0 1px 10px #000c; }
+    #keys b { display: inline-block; min-width: 18px; padding: 0 5px; margin: 0 1px; border: 1px solid #fff6; border-radius: 4px; font-weight: 600; text-align: center; background: #0003; }
+    .touring #keys, .shot #keys { display: none; }
+    #hud .tide { font-size: 13px; opacity: .85; margin-top: 8px; font-variant-numeric: tabular-nums; }
+    #panel { position: fixed; right: 22px; bottom: 22px; display: flex; flex-direction: column; gap: 9px; width: 236px; color: #e6edf3; font-size: 12px; }
+    #panel label { display: flex; flex-direction: column; gap: 4px; background: #0c131bcc; border: 1px solid #ffffff1c; border-radius: 10px; padding: 9px 11px; }
+    #panel input[type=range] { width: 100%; accent-color: #f2b45a; }
+    #panel button { background: #f2b45a22; color: #fff; border: 1px solid #f2b45aaa; border-radius: 10px; padding: 9px 11px; font-size: 13px; cursor: pointer; }
+    #panel button:hover { background: #f2b45a44; }
+    #panel .row { display: flex; justify-content: space-between; }
+    #err { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; color: #ffc4b4; font-size: 16px; text-align: center; padding: 40px; }
+    #start { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: radial-gradient(ellipse at center, #121a24f0, #06090cfa); color: #eef2f5; z-index: 10; transition: opacity .9s; }
+    #start.gone { opacity: 0; pointer-events: none; }
+    #start .k { font-size: 12px; letter-spacing: .3em; text-transform: uppercase; opacity: .55; }
+    #start .t { font-size: 54px; font-weight: 700; letter-spacing: -.01em; }
+    #start .s { font-size: 16px; opacity: .75; max-width: 580px; text-align: center; line-height: 1.5; }
+    #start .row { display: flex; gap: 12px; margin-top: 6px; }
+    #start button { background: #f2b45a26; color: #fff; border: 1px solid #f2b45abb; border-radius: 12px; padding: 12px 22px; font-size: 15px; cursor: pointer; }
+    #start button.alt { background: #7fc6e214; border-color: #7fc6e288; }
+    #start button:disabled { opacity: .3; cursor: default; }
+    #bar { width: 380px; height: 6px; border-radius: 3px; background: #ffffff14; overflow: hidden; margin-top: 10px; }
+    #bar > div { height: 100%; width: 0%; background: linear-gradient(90deg, #7fc6e2, #f2b45a); transition: width .25s; }
+    #load { font-size: 13px; opacity: .65; height: 16px; font-variant-numeric: tabular-nums; }
+    #caption { position: fixed; left: 50%; bottom: 46px; transform: translateX(-50%); text-align: center; color: #f1f4f6; pointer-events: none; opacity: 0; transition: opacity .8s; text-shadow: 0 1px 18px #000; }
+    #caption.on { opacity: 1; }
+    #caption .t { font-size: 13px; letter-spacing: .26em; text-transform: uppercase; opacity: .75; }
+    #caption .s { font-size: 19px; margin-top: 6px; max-width: 760px; }
+    .touring #hud, .touring #panel { display: none; }
+    .shot #hud, .shot #panel, .shot #start, .shot #caption { display: none; }
+  </style>
+</head>
+<body>
+  <div id="hud"><div class="k">Daedala → three.js WebGPU · sea, tide, weather, live</div><div class="t">Ledge Cove</div>
+    <div class="s">A small rocky cove at dusk. Fly with the keys below and drag to look, under the water too. The sea, the tide and the boats are simulated live in your browser.</div>
+    <div class="tide" id="tide"></div></div>
+  <div id="panel"></div>
+  <div id="keys"><b>W</b><b>S</b> forward · back &nbsp; <b>A</b><b>D</b> sideways<br><b>Q</b><b>E</b> down · up &nbsp; <b>Shift</b> faster<br>drag to look · it flies under the water too</div>
+  <div id="err"></div>
+  <div id="caption"></div>
+  <div id="start"><div class="k">Daedala · three.js WebGPU</div><div class="t">Ledge Cove</div>
+    <div class="s">Granite ledges, tide pools and a dinghy on its lines at the turn of the tide on a cold northern coast. Waves, tide, wind and rain, all simulated live in your browser. Turn your sound on.</div>
+    <div id="bar"><div></div></div><div id="load">Starting…</div>
+    <div class="row"><button id="watch" disabled>Watch the gale come in</button><button id="explore" class="alt" disabled>Explore</button></div></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
