@@ -4,7 +4,7 @@
 
 A small cove on a cold northern coast at the turn of the tide, made with [Daedala](https://github.com/metavert-io/daedala) and shown live in three.js WebGPU. Two granite points close it in: whaleback ledges stepped along their joints, tide pools, a cobble beach with a storm berm, spruce and fir above. A pier stands on the east ledge with a gangway down to a float, and a 3.2 m wooden skiff is tied bow and stern to the float's cleats. Further out are a lobster boat on its mooring, a bell buoy and pot buoys, and across the bay a lighthouse turns its beam through the fog. The place is invented.
 
-https://github.com/user-attachments/assets/ffd90493-e129-42d9-9afc-c72ad1198b70
+https://github.com/user-attachments/assets/7042417a-1e9d-413e-bc4a-78237ddb6502
 
 The page has a directed tour with captions, and a free camera that flies anywhere, over the ledges, through the spray and under the water. The weather runs from calm to a full gale, with rain, fog, lightning and four kinds of light: overcast dawn, golden hour, noon and stormy dusk.
 
